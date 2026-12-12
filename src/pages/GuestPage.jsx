@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/authContextValue';
 import { apiFetch } from '../utils/api';
-import ModalUkm from '../components/ModalUkm';
+import InfoUkm from '../components/InfoUkm';
 
 export default function GuestPage() {
+  const { user } = useAuth();
   const [ukmList, setUkmList] = useState([]);
   const [kegiatanList, setKegiatanList] = useState([]);
   const [lombaList, setLombaList] = useState([]);
@@ -54,12 +57,29 @@ export default function GuestPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href="#daftar-ukm"
-              className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-sm font-semibold text-white"
-            >
-              Jelajahi UKM
-            </a>
+            {user ? (
+              <Link
+                to={`/${user.role}`}
+                className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-4 py-2 text-sm font-semibold text-white"
+              >
+                Buka Dashboard ({user.role})
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3.5 py-2 text-sm font-semibold text-slate-700"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-sm font-semibold text-white"
+                >
+                  Register Mahasiswa
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
@@ -72,7 +92,7 @@ export default function GuestPage() {
               Portal Kemahasiswaan & Poin SKPI
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Jelajahi 12 Unit Kegiatan Mahasiswa, Agenda Kampus & Peluang Lomba
+              Cari Informasi Unit Kegiatan Mahasiswa, Agenda Kampus & Peluang Lomba
             </h1>
             <p className="text-sm sm:text-base text-indigo-100 leading-relaxed">
               Temukan komunitas minat bakat, lihat struktur kepengurusan lengkap tiap UKM, pantau
@@ -83,8 +103,16 @@ export default function GuestPage() {
                 href="#daftar-ukm"
                 className="rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 px-4 py-2.5 text-sm font-bold"
               >
-                Lihat 12 Profil UKM
+                Lihat Informasi UKM
               </a>
+              {!user && (
+                <Link
+                  to="/register"
+                  className="rounded-lg border border-white/40 hover:bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
+                >
+                  Daftar Akun Mahasiswa
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -111,11 +139,10 @@ export default function GuestPage() {
                 <button
                   key={cat}
                   onClick={() => setKategoriFilter(cat)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                    kategoriFilter === cat
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${kategoriFilter === cat
                       ? 'bg-indigo-600 text-white'
                       : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -227,7 +254,7 @@ export default function GuestPage() {
         </section>
       </main>
 
-      <ModalUkm idUkm={selectedUkmId} onTutup={() => setSelectedUkmId(null)} />
+      <InfoUkm idUkm={selectedUkmId} onTutup={() => setSelectedUkmId(null)} />
     </div>
   );
 }

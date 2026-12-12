@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../utils/api';
 import LabelStatus from './LabelStatus';
 
-export default function ModalUkm({ idUkm, onTutup }) {
+export default function InfoUkm({ idUkm, onTutup }) {
   if (!idUkm) return null;
-  return <IsiModalUkm key={idUkm} idUkm={idUkm} onTutup={onTutup} />;
+  return <IsiInfoUkm key={idUkm} idUkm={idUkm} onTutup={onTutup} />;
 }
 
-function IsiModalUkm({ idUkm, onTutup }) {
+function IsiInfoUkm({ idUkm, onTutup }) {
   const [data, setData] = useState(null);
   const [memuat, setMemuat] = useState(true);
   const [galat, setGalat] = useState('');
