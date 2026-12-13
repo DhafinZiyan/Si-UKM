@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import CekAkses from './components/CekAkses';
 import { AuthProvider } from './context/AuthContext';
+import { TemaProvider } from './context/TemaContext';
 import GuestPage from './pages/GuestPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -21,8 +22,9 @@ import PengurusVerifikasiPage from './pages/mahasiswa/PengurusVerifikasiPage';
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <TemaProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           {/* Guest & Auth Routes */}
           <Route path="/" element={<GuestPage />} />
@@ -79,6 +81,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </TemaProvider>
   );
 }

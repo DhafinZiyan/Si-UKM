@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContextValue';
 import LabelStatus from './LabelStatus';
+import TombolTema from './TombolTema';
 
 export default function TataLetak({ judul, subjudul, menu, children }) {
   const { user, logout } = useAuth();
   const navigasi = useNavigate();
   const [bukaMenu, setBukaMenu] = useState(false);
+  const [tampilSidebar, setTampilSidebar] = useState(true);
 
   const namaTampil = user?.profile?.nama || user?.username || 'Pengguna';
 
@@ -17,16 +19,26 @@ export default function TataLetak({ judul, subjudul, menu, children }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform ${
           bukaMenu ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } ${tampilSidebar ? 'lg:static lg:translate-x-0' : 'lg:hidden'}`}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="h-8 w-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-xs">UKM</span>
             <span className="font-bold text-sm">SI-UKM</span>
           </Link>
-          <button onClick={() => setBukaMenu(false)} className="lg:hidden text-slate-400 text-sm">✕</button>
+          <button
+            type="button"
+            title="Sembunyikan sidebar"
+            onClick={() => {
+              setBukaMenu(false);
+              setTampilSidebar(false);
+            }}
+            className="text-slate-400 hover:text-white text-sm"
+          >
+            ✕
+          </button>
         </div>
 
         <div className="px-5 py-3.5 border-b border-slate-800 bg-slate-800/40">
@@ -78,12 +90,29 @@ export default function TataLetak({ judul, subjudul, menu, children }) {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center gap-3">
-          <button onClick={() => setBukaMenu(true)} className="lg:hidden rounded-lg border border-slate-300 px-2.5 py-1 text-sm">☰</button>
-          <div>
-            <h1 className="text-lg font-bold text-slate-900">{judul}</h1>
-            {subjudul && <p className="text-xs text-slate-500">{subjudul}</p>}
+        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setBukaMenu(true)}
+              className="lg:hidden rounded-lg border border-slate-300 px-2.5 py-1 text-sm"
+            >
+              ☰
+            </button>
+            <button
+              type="button"
+              onClick={() => setTampilSidebar((v) => !v)}
+              title={tampilSidebar ? 'Sembunyikan sidebar' : 'Tampilkan sidebar'}
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              ☰ {tampilSidebar ? 'Tutup Menu' : 'Buka Menu'}
+            </button>
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold text-slate-900 truncate">{judul}</h1>
+              {subjudul && <p className="text-xs text-slate-500 truncate">{subjudul}</p>}
+            </div>
           </div>
+          <TombolTema />
         </header>
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">{children}</main>
       </div>

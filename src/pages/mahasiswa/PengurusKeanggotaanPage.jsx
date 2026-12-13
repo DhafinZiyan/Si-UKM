@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import LabelStatus from '../../components/LabelStatus';
+import { getFakultasByProdi } from '../../constants/prodiUpi';
 import { apiFetch } from '../../utils/api';
 
 const JABATAN_OPTIONS = [
@@ -118,7 +119,7 @@ export default function PengurusKeanggotaanPage() {
                   <td className="px-4 py-3">
                     <div className="font-semibold text-slate-900">{r.nama_mahasiswa}</div>
                     <div className="text-xs text-slate-500">
-                      {r.nim} • {r.prodi}
+                      {r.nim} • {r.prodi} ({getFakultasByProdi(r.prodi)})
                     </div>
                   </td>
                   <td className="px-4 py-3 text-xs font-medium text-slate-700">{r.nama_ukm}</td>

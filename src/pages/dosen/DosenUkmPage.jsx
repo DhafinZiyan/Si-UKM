@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import InfoUkm from '../../components/InfoUkm';
+import { getFakultasByProdi } from '../../constants/prodiUpi';
 import { apiFetch } from '../../utils/api';
 
 export default function DosenUkmPage() {
@@ -55,7 +56,7 @@ export default function DosenUkmPage() {
                   <div key={p.id_keanggotaan} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                     <div className="text-xs font-semibold text-indigo-700">{p.jabatan}</div>
                     <div className="text-sm font-bold text-slate-900 mt-0.5">{p.nama}</div>
-                    <div className="text-xs text-slate-500">{p.nim} • {p.prodi}</div>
+                    <div className="text-xs text-slate-500">{p.nim} • {p.prodi} ({getFakultasByProdi(p.prodi)})</div>
                   </div>
                 ))}
               </div>

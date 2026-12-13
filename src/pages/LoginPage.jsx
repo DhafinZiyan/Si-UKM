@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContextValue';
+import TombolTema from '../components/TombolTema';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -34,9 +35,12 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-5">
         <div className="rounded-2xl bg-white border border-slate-200 p-7 shadow-sm">
           <div className="mb-6">
-            <Link to="/" className="text-xs font-semibold text-indigo-600 hover:underline">
-              Kembali ke Beranda
-            </Link>
+            <div className="flex items-center justify-between gap-2">
+              <Link to="/" className="text-xs font-semibold text-indigo-600 hover:underline">
+                Kembali ke Beranda
+              </Link>
+              <TombolTema />
+            </div>
             <h1 className="text-2xl font-bold text-slate-900 mt-2">Login SI-UKM</h1>
             <p className="text-sm text-slate-500">
               Masuk sebagai Admin, Dosen Pembimbing, atau Mahasiswa / Pengurus UKM.

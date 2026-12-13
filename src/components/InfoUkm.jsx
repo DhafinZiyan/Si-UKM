@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../utils/api';
+import { getFakultasByProdi } from '../constants/prodiUpi';
 import LabelStatus from './LabelStatus';
 
 export default function InfoUkm({ idUkm, onTutup }) {
@@ -23,7 +24,9 @@ function IsiInfoUkm({ idUkm, onTutup }) {
   }, [idUkm]);
 
   const anggotaSaring = (data?.anggota || []).filter((a) =>
-    `${a.nama} ${a.nim} ${a.jabatan} ${a.prodi}`.toLowerCase().includes(cari.toLowerCase())
+    `${a.nama} ${a.nim} ${a.jabatan} ${a.prodi} ${getFakultasByProdi(a.prodi)}`
+      .toLowerCase()
+      .includes(cari.toLowerCase())
   );
 
   return (
@@ -72,7 +75,7 @@ function IsiInfoUkm({ idUkm, onTutup }) {
                     >
                       <div className="font-semibold opacity-90">{p.jabatan}</div>
                       <div className="font-bold text-sm mt-0.5">{p.nama}</div>
-                      <div className="opacity-80">{p.nim} • {p.prodi}</div>
+                      <div className="opacity-80">{p.nim} • {p.prodi} ({getFakultasByProdi(p.prodi)})</div>
                     </div>
                   ))}
                 </div>
@@ -85,7 +88,7 @@ function IsiInfoUkm({ idUkm, onTutup }) {
                     type="text"
                     value={cari}
                     onChange={(e) => setCari(e.target.value)}
-                    placeholder="Cari nama, NIM, jabatan, prodi..."
+                    placeholder="Cari nama, NIM, jabatan, prodi, fakultas..."
                     className="w-full sm:w-64 rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
                   />
                 </div>
@@ -97,6 +100,7 @@ function IsiInfoUkm({ idUkm, onTutup }) {
                         <th className="px-3 py-2">NIM</th>
                         <th className="px-3 py-2">Nama</th>
                         <th className="px-3 py-2">Prodi</th>
+                        <th className="px-3 py-2">Fakultas</th>
                         <th className="px-3 py-2">Jabatan</th>
                         <th className="px-3 py-2">Status</th>
                       </tr>
@@ -108,6 +112,7 @@ function IsiInfoUkm({ idUkm, onTutup }) {
                           <td className="px-3 py-2 font-mono">{a.nim}</td>
                           <td className="px-3 py-2 font-medium text-slate-900">{a.nama}</td>
                           <td className="px-3 py-2 text-slate-600">{a.prodi}</td>
+                          <td className="px-3 py-2 font-medium text-slate-700">{getFakultasByProdi(a.prodi)}</td>
                           <td className="px-3 py-2 font-semibold text-indigo-700">{a.jabatan}</td>
                           <td className="px-3 py-2"><LabelStatus nilai={a.status} /></td>
                         </tr>

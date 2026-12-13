@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/authContextValue';
 import { apiFetch } from '../utils/api';
 import InfoUkm from '../components/InfoUkm';
+import TombolTema from '../components/TombolTema';
 
 export default function GuestPage() {
   const { user } = useAuth();
@@ -57,6 +58,7 @@ export default function GuestPage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <TombolTema />
             {user ? (
               <Link
                 to={`/${user.role}`}
@@ -76,7 +78,7 @@ export default function GuestPage() {
                   to="/register"
                   className="rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-sm font-semibold text-white"
                 >
-                  Register Mahasiswa
+                  Register
                 </Link>
               </>
             )}
