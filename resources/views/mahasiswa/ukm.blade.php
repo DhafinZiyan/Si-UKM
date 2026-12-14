@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Daftar 12 UKM — SI-UKM')
+@section('title', 'Daftar 12 UKM | SI-UKM')
 @section('page-title', 'Daftar 12 UKM UPI')
 @section('page-subtitle', 'Lihat detail struktur organisasi dan daftarkan diri Anda menjadi anggota')
 @section('sidebar-menu')

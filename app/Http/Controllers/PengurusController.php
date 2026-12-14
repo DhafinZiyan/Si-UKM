@@ -21,14 +21,8 @@ class PengurusController extends Controller
         $managedIds = $ukmPengurus->pluck('id_ukm');
         $filterUkm = $request->query('id_ukm', 'semua');
 
-        $query = Keanggotaan::with(['mahasiswa', 'ukm', 'pemroses'])
-            ->whereIn('id_ukm', $managedIds);
-
-        if ($filterUkm !== 'semua') {
-            $query->where('id_ukm', (int) $filterUkm);
-        }
-
-        $rows = $query
+        $rows = Keanggotaan::with(['mahasiswa', 'ukm', 'pemroses'])
+            ->whereIn('id_ukm', $managedIds)
             ->orderByRaw("FIELD(status, 'pending', 'aktif', 'ditolak')")
             ->orderBy('id_ukm')
             ->get();

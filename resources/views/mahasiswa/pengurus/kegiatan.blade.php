@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Kelola Kegiatan UKM — SI-UKM')
+@section('title', 'Kelola Kegiatan UKM | SI-UKM')
 @section('page-title', 'Kelola Jadwal Kegiatan UKM')
 @section('page-subtitle', 'Tambah, ubah, dan hapus agenda kegiatan UKM yang Anda kelola')
 @section('sidebar-menu')

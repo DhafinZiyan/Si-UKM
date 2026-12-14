@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Portal Mahasiswa — SI-UKM')
+@section('title', 'Portal Mahasiswa | SI-UKM')
 @section('page-title', 'Portal Mahasiswa')
 @section('page-subtitle', 'Pantau poin SKPI valid, keanggotaan UKM, jadwal kegiatan & rekomendasi lomba')
 @section('sidebar-menu')

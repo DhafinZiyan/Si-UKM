@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Kelola Lomba — SI-UKM')
+@section('title', 'Kelola Lomba | SI-UKM')
 @section('page-title', 'Panel Administrator')
 @section('page-subtitle', 'Kelola data pengguna, 12 UKM, dosen pembimbing, dan informasi lomba')
 @section('sidebar-menu')

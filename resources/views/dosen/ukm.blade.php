@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'UKM Bimbingan — SI-UKM')
+@section('title', 'UKM Bimbingan | SI-UKM')
 @section('page-title', 'Portal Dosen Pembimbing')
 @section('page-subtitle', 'Pantau struktur organisasi UKM bimbingan dan daftar anggotanya')
 @section('sidebar-menu')

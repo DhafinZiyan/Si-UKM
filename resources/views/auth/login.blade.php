@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login — SI-UKM UPI')
+@section('title', 'Login | SI-UKM UPI')
 
 @section('content')
 <div class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
